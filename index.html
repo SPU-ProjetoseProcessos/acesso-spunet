@@ -12,7 +12,7 @@
 /* VOICE balcão de atendimento: calmo, direto, frases curtas, para quem nunca ouviu falar do SPUnet
    IDEA a senha de atendimento: a pessoa diz o problema e recebe o roteiro só dele
    PICTURE o caminho em quatro paradas no topo; em cada passo, uma tela desenhada com o lugar do clique
-   COLOUR identidade SPUProcessos: azul #1b2b85 em faixa, branco, as quatro cores do símbolo marcam as paradas
+   COLOUR cores do Escritório de Processos: azul #1b2b85 em faixa, branco, as quatro cores do símbolo marcam as paradas
    TYPE Raleway 800 nos títulos, 500 no texto; IBM Plex Mono só para endereços
    LAYOUT largo: situações à esquerda, roteiro à direita com a tela ao lado do passo; celular: tudo em coluna */
 :root{color-scheme:light;
@@ -39,14 +39,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--alvo);outline-offset:2px;border-radius:8px}
 .mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-weight:500;font-size:.92em}
 .in{max-width:1180px;margin-inline:auto;padding-inline:max(16px,4vw)}
-/* cabeçalho */
-.topo{background:var(--surface);border-bottom:1px solid var(--border)}
-.topo .in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
-.marca{display:flex;align-items:center;gap:11px}
-.marca-nome{font-size:22px;line-height:1.1;letter-spacing:-.02em}.marca-nome b{font-weight:700}.marca-nome span{font-weight:400;color:var(--accent)}
-.marca-autoria{display:block;font-size:11.5px;color:var(--fg-muted)}
-.barras{display:flex;align-items:flex-end;gap:2px;height:20px}.barras i{width:3px;border-radius:1px;display:block}
-.topo-dir{font-size:13.5px;color:var(--fg-muted);text-align:right}
 /* faixa de abertura */
 .abre{background:var(--faixa);color:#fff;padding-block:clamp(28px,4vw,48px) clamp(26px,3vw,40px)}
 .abre h1{margin:0;font-size:clamp(32px,5vw,50px);font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
@@ -107,7 +99,6 @@ h2{margin:0;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em
 .tela-barra i{width:9px;height:9px;border-radius:50%;background:var(--border-forte)}
 .tela-barra span{flex:1;margin-left:6px;font-size:12.5px;color:var(--fg-muted);background:var(--surface-2);border-radius:999px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tela-corpo{padding:14px;display:grid;gap:8px;font-size:13.5px}
-.tela-vazia .tela-corpo{min-height:120px;place-items:center;text-align:center;color:var(--fg-muted);font-size:14.5px}
 .tela-cap{font-size:12.5px;color:var(--fg-muted);padding:8px 12px;border-top:1px solid var(--border);background:var(--surface)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .mini{border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:10px 8px;font-weight:700;text-align:center;font-size:12.5px}
@@ -157,17 +148,10 @@ td small{display:block;color:var(--fg-muted);font-size:12.5px;margin-top:2px}
 </style>
 </head>
 <body>
-<header class="topo"><div class="in">
-  <div class="marca">
-    <div><div class="marca-nome"><b>SPU</b><span>Processos</span></div><span class="marca-autoria">CGGES — Escritório de Processos</span></div>
-    <span class="barras" aria-hidden="true"><i style="height:9px;background:var(--marca-1)"></i><i style="height:15px;background:var(--marca-2)"></i><i style="height:20px;background:var(--marca-3)"></i><i style="height:13px;background:var(--marca-4)"></i><i style="height:7px;background:var(--marca-1)"></i></span>
-  </div>
-  <div class="topo-dir">Guia para órgãos e entidades<br>que ocupam imóveis da União</div>
-</div></header>
 
 <section class="abre"><div class="in">
   <h1>Resolva o seu acesso ao SPUnet</h1>
-  <p>O SPUnet, a Plataforma Integrada de Gestão do Patrimônio da União, é o sistema da Secretaria do Patrimônio da União onde ficam os dados dos imóveis da União. Se o seu órgão ocupa um desses imóveis e você precisa consultar ou atualizar os dados dele, o caminho é este:</p>
+  <p>O SPUnet, a Plataforma Integrada de Gestão do Patrimônio da União, é o sistema da Secretaria do Patrimônio da União onde ficam os dados dos imóveis da União.</p>
   <ol class="rota">
     <li style="--c:#7ad19a"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="9" width="30" height="27" rx="4" fill="#fff"/><rect x="17" y="5" width="10" height="7" rx="2" fill="#7ad19a"/><circle cx="22" cy="20" r="5" fill="#1b2b85"/><path d="M13 32c2-5 16-5 18 0" stroke="#1b2b85" stroke-width="3" fill="none"/></svg><b><em>1</em> Conta gov.br</b><span>prata ou ouro</span></li>
     <li style="--c:#9fc0ff"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="5" width="26" height="34" rx="3" fill="#fff"/><path d="M14 14h16M14 20h16M14 26h10" stroke="#1b2b85" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="33" r="7" fill="#9fc0ff"/><path d="M28 33h6M31 30v6" stroke="#1b2b85" stroke-width="2.5" stroke-linecap="round"/></svg><b><em>2</em> Pedido no Acessos</b><span>um perfil por módulo</span></li>
@@ -180,7 +164,6 @@ td small{display:block;color:var(--fg-muted);font-size:12.5px;margin-top:2px}
 <main>
   <section class="blk in" id="balcao" aria-labelledby="t-balcao">
     <h2 id="t-balcao">O que está acontecendo com você?</h2>
-    <p class="sub">Escolha a situação mais parecida com a sua. O roteiro aparece ao lado, um passo por vez, com o desenho da tela e o lugar do clique.</p>
     <div class="balcao">
       <nav class="cartao sits" id="sits" aria-label="Situações"></nav>
       <article class="cartao resp" id="resp" aria-live="polite"></article>
@@ -189,7 +172,7 @@ td small{display:block;color:var(--fg-muted);font-size:12.5px;margin-top:2px}
 
   <section class="blk in" id="perfis" aria-labelledby="t-perfis">
     <h2 id="t-perfis">Qual perfil pedir</h2>
-    <p class="sub">Marque o que você precisa fazer no SPUnet. O guia monta a lista de perfis, com o que escolher em cada campo do formulário e quem aprova. Não existe perfil que veja tudo: cada módulo pede o seu.</p>
+    <p class="sub">Não existe perfil com acesso a todos os módulos: cada módulo pede um perfil específico.</p>
     <div class="perf">
       <div class="cartao need" id="need" role="group" aria-label="O que você precisa fazer"></div>
       <div class="cartao saida" id="saida"></div>
@@ -311,7 +294,7 @@ const SIT = [
       ["Revisa, marca <b>Declaro que li e concordo</b> e envia. Acompanha o pedido em <b>Minhas solicitações</b>, na própria CentralGov.", null],
       ["A SPU analisa e cadastra o administrador nas UGs pedidas. A partir daí, ele aprova os pedidos da equipe: veja \"Sou administrador e preciso aprovar\".", null]
     ],
-    nota: "Não é preciso administrador para o módulo Avaliação: esses pedidos a SPU aprova direto. Já o Barramento – Consulta Pessoa precisa de administrador no órgão; inclua esse módulo, senão ninguém consegue atualizar cadastro.",
+    nota: "Não é preciso administrador para o módulo Avaliação: esses pedidos a SPU aprova direto. Já o Consulta Pessoa, exigido para registrar o CPF ou CNPJ do proprietário e para lançar avaliação, só é aprovado se o órgão tiver administrador também no Barramento.",
     links: ["pu011"], veja: ["aprovar", "primeiro-acesso"] },
   { id: "aprovar", rot: "Sou administrador e preciso aprovar", sub: "pedidos da minha equipe", t: "Aprovar os pedidos da equipe",
     p: "Cada pedido é tratado um por vez, com uma decisão e uma justificativa.",
@@ -369,7 +352,7 @@ function desenhar() {
   let h = "<h3>" + esc(s.t) + "</h3><p>" + esc(s.p) + "</p>";
   h += '<div class="rot' + (temTela ? "" : " sem-tela") + '"><div><ol class="passos">' + s.passos.map((p, i) => '<li><button type="button" data-passo="' + i + '"' + (i === passo ? ' aria-current="true"' : "") + ">" + p[0] + "</button></li>").join("") + "</ol>";
   if (s.passos.length > 1) h += '<div class="navp"><button type="button" class="bt alt" data-mov="-1"' + (passo === 0 ? " disabled" : "") + '>Passo anterior</button><button type="button" class="bt" data-mov="1"' + (passo === s.passos.length - 1 ? " disabled" : "") + ">Próximo passo</button></div>";
-  h += "</div>" + (temTela ? (pk ? telaHTML(pk) : '<div class="tela tela-vazia"><div class="tela-corpo">Este passo não tem tela para mostrar. Siga o texto ao lado e avance para o próximo.</div></div>') : "") + "</div>";
+  h += "</div>" + (temTela ? (pk ? telaHTML(pk) : "<div></div>") : "") + "</div>";
   if (s.nota) h += '<div class="nota">' + esc(s.nota) + "</div>";
   if (s.links || s.acao) h += '<div class="links">' + (s.acao ? '<a class="bt" href="' + s.acao[1] + '">' + esc(s.acao[0]) + "</a>" : "") + (s.links || []).map(link).join("") + "</div>";
   if (s.veja) h += '<div class="veja">Veja também:' + s.veja.map(id => '<button type="button" class="chip" data-ir="' + id + '">' + esc(SIT.find(x => x.id === id).rot) + "</button>").join("") + "</div>";
