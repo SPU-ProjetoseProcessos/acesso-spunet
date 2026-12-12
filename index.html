@@ -3,205 +3,233 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Acesso ao SPUnet</title>
-<meta name="claude:search" content="Guia de balcão para servidores de órgãos e entidades que ocupam imóveis da União e precisam entrar no SPUnet. A pessoa escolhe a situação dela (primeiro acesso, pedido parado, erro, aprovar a equipe) e segue um passo a passo com telas de exemplo; depois escolhe o que precisa fazer e o guia diz quais perfis pedir, com justificativa pronta para copiar. Tem perguntas frequentes com busca. Parecido com uma central de ajuda ou um FAQ interativo.">
+<title>Guia de Acesso ao SPUnet</title>
+<meta name="claude:search" content="Guia eletrônico passo a passo para servidores de órgãos que ocupam imóveis da União entrarem no SPUnet. Trilha em quatro etapas numeradas, com índice lateral, telas desenhadas dentro de um monitor e o lugar do clique marcado. Tem escolhedor de perfis, trilha do administrador do órgão, problemas comuns e dúvidas com busca. Manual interativo da família SPUGuias.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Raleway:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Raleway:wght@400;500;600;700;800&display=swap">
 <style>
-/* VOICE balcão de atendimento: calmo, direto, frases curtas, para quem nunca ouviu falar do SPUnet
-   IDEA a senha de atendimento: a pessoa diz o problema e recebe o roteiro só dele
-   PICTURE o caminho em quatro paradas no topo; em cada passo, uma tela desenhada com o lugar do clique
-   COLOUR cores do Escritório de Processos: azul #1b2b85 em faixa, branco, as quatro cores do símbolo marcam as paradas
-   TYPE Raleway 800 nos títulos, 500 no texto; IBM Plex Mono só para endereços
-   LAYOUT largo: situações à esquerda, roteiro à direita com a tela ao lado do passo; celular: tudo em coluna */
+/* VOICE manual de balcão: uma instrução por cartão, frase curta
+   IDEA a trilha numerada da família SPUGuias, a mesma do Guia do Usuário CentralGov
+   PICTURE as etapas em círculos ligados por setas; em cada passo, a tela dentro de um monitor
+   COLOUR faixa do azul ao verde-petróleo no topo; laranja só para "você está aqui" e para o próximo clique
+   TYPE Raleway 700-800 nos títulos; IBM Plex Mono nos números dos passos
+   LAYOUT índice à esquerda, passo à direita; no celular o índice recolhe num botão */
 :root{color-scheme:light;
-  --bg:#f0f2f5;--surface:#ffffff;--surface-2:#f0f2f5;--zebra:#fbfcfd;--border:#e2e6ec;--border-forte:#c4ccd6;
-  --fg:#333333;--fg-muted:#5a6068;--accent:#1b2b85;--accent-escuro:#121d5e;--accent-claro:#5992ed;--accent-fg:#ffffff;--accent-soft:#e8f0ff;
-  --ok:#168821;--meio:#9a6700;--faixa:#1b2b85;--alvo:#f2b705;--aviso-bg:#fff6e0;--aviso-borda:#f2b705;--aviso-fg:#5c4300;
-  --marca-1:#1351b4;--marca-2:#2e9e4f;--marca-3:#f2b705;--marca-4:#e8771f;
-  --sombra:0 1px 2px rgba(28,28,28,.05),0 8px 24px -16px rgba(12,50,111,.35)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
-  --bg:#0f1322;--surface:#171c2e;--surface-2:#1f2639;--zebra:#1a2032;--border:#2a3146;--border-forte:#3c445d;
-  --fg:#e9ecf5;--fg-muted:#99a1b8;--accent:#8fb0f2;--accent-escuro:#b3c9f7;--accent-fg:#0d1430;--accent-soft:#1a2244;
-  --ok:#2f9e3c;--meio:#d2a33a;--faixa:#16204d;--aviso-bg:#2b2410;--aviso-borda:#b88a0c;--aviso-fg:#f3dc9a;
-  --sombra:0 1px 2px rgba(0,0,0,.45),0 8px 24px -16px rgba(0,0,0,.85)}}
+  --bg:#f0f2f5;--card:#ffffff;--soft:#fafbfd;--ink:#1c1c1c;--ink-2:#3d4650;--mut:#5a6068;--line:#d6dee8;--line-2:#c4ccd6;
+  --azul:#1b2b85;--link:#1351b4;--azul-soft:#e8f0ff;--lar:#d9611c;--lar-2:#b94c10;--feito:#a4561f;--feito-tx:#7a3a10;--fut:#eef0f4;--fut-tx:#5b6572;
+  --e1:#1b2b85;--e2:#1351b4;--e3:#0e7c86;--e4:#168821;--alvo:#f2b705;--nota:#fff6e0;--nota-tx:#5c4300;--ok:#168821;--tela:#f5f7fa;
+  --sombra:0 1px 2px rgba(15,19,34,.06),0 8px 24px -16px rgba(12,50,111,.35)}
 :root[data-theme=dark]{color-scheme:dark;
-  --bg:#0f1322;--surface:#171c2e;--surface-2:#1f2639;--zebra:#1a2032;--border:#2a3146;--border-forte:#3c445d;
-  --fg:#e9ecf5;--fg-muted:#99a1b8;--accent:#8fb0f2;--accent-escuro:#b3c9f7;--accent-fg:#0d1430;--accent-soft:#1a2244;
-  --ok:#2f9e3c;--meio:#d2a33a;--faixa:#16204d;--aviso-bg:#2b2410;--aviso-borda:#b88a0c;--aviso-fg:#f3dc9a;
+  --bg:#0f1322;--card:#171c2e;--soft:#1c2338;--ink:#eef1f8;--ink-2:#cdd4e3;--mut:#a3acc2;--line:#2c3550;--line-2:#445072;
+  --azul:#a9c2ff;--link:#9cc0ff;--azul-soft:#1d2950;--lar:#cf5f1d;--lar-2:#e98a4e;--feito:#b9652a;--feito-tx:#f0b58c;--fut:#232b43;--fut-tx:#a3acc2;
+  --e1:#4a63d8;--e2:#2f74e0;--e3:#148a95;--e4:#23943a;--nota:#2b2410;--nota-tx:#f3dc9a;--ok:#62c172;--tela:#111729;
   --sombra:0 1px 2px rgba(0,0,0,.45),0 8px 24px -16px rgba(0,0,0,.85)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Raleway,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
-button{font:inherit;cursor:pointer;color:inherit}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:500 16px/1.5 Raleway,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}
+h1,h2,h3,p,ol,ul{margin:0}
 :focus-visible{outline:3px solid var(--alvo);outline-offset:2px;border-radius:8px}
-.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-weight:500;font-size:.92em}
-.in{max-width:1180px;margin-inline:auto;padding-inline:max(16px,4vw)}
-/* faixa de abertura */
-.abre{background:var(--faixa);color:#fff;padding-block:clamp(28px,4vw,48px) clamp(26px,3vw,40px)}
-.abre h1{margin:0;font-size:clamp(32px,5vw,50px);font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
-.abre p{margin:12px 0 0;font-size:17.5px;color:#dfe7ff;max-width:62ch}
-.rota{margin-top:26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;counter-reset:r}
-.rota li{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 14px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center}
-.rota li::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:2px;background:rgba(255,255,255,.35)}
-.rota li:last-child::after{display:none}
-.rota svg{grid-row:span 2;width:44px;height:44px}
-.rota b{font-size:15.5px;line-height:1.2}
-.rota span{font-size:13.5px;color:#c9d4f5;line-height:1.3}
-.rota em{font-style:normal;font-weight:800;color:var(--c)}
-.alerta{margin-top:18px;display:flex;gap:14px;align-items:flex-start;background:var(--aviso-bg);color:var(--aviso-fg);border:2px solid var(--aviso-borda);border-radius:14px;padding:14px 18px}
-.alerta i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--aviso-borda);color:#2b2000;font-style:normal;font-weight:800;display:grid;place-items:center}
-.alerta b{display:block;font-size:17px}
-.alerta button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:820px){.rota{grid-template-columns:repeat(2,minmax(0,1fr))}.rota li::after{display:none}}
-@media(max-width:420px){.rota{grid-template-columns:1fr}}
-/* seções */
-section.blk{padding-block:clamp(26px,4vw,44px) 0}
-h2{margin:0;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--accent-escuro)}
-.sub{margin:6px 0 0;color:var(--fg-muted);max-width:70ch}
-.cartao{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--sombra)}
-/* balcão */
-.balcao{margin-top:18px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
-@media(max-width:900px){.balcao{grid-template-columns:1fr}}
-.sits{display:grid;gap:8px;padding:10px}
-@media(max-width:900px){.sits{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
-.sit{text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 14px;font-weight:700;font-size:15px;line-height:1.3;min-height:48px;display:flex;gap:10px;align-items:center}
-.sit:hover{border-color:var(--accent-claro)}
-.sit[aria-current=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-.sit small{display:block;font-weight:500;font-size:13px;opacity:.8}
-.resp{padding:clamp(18px,2.6vw,28px)}
-.resp h3{margin:0;font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--accent-escuro)}
-.resp>p{margin:8px 0 0;max-width:68ch}
-.rot{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:18px;align-items:start}
-.rot.sem-tela{grid-template-columns:1fr}
-@media(max-width:1060px){.rot{grid-template-columns:1fr}}
-.passos{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:p}
-.passos li{counter-increment:p}
-.passos button{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:10px 12px 10px 46px;position:relative;font-size:15.5px;line-height:1.45}
-.passos button::before{content:counter(p);position:absolute;left:10px;top:9px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13.5px;display:grid;place-items:center}
-.passos button[aria-current=true]{background:var(--accent-soft);border-color:var(--accent-claro)}
-.passos button[aria-current=true]::before{background:var(--accent);color:var(--accent-fg)}
-.passos b{font-weight:700}
-.navp{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.bt{border:2px solid var(--accent);background:var(--accent);color:var(--accent-fg);border-radius:10px;padding:9px 16px;font-weight:800;font-size:15px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.bt.alt{background:transparent;color:var(--accent)}
-.bt[disabled]{opacity:.4;cursor:default}
-.nota{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--aviso-bg);color:var(--aviso-fg);border-left:4px solid var(--aviso-borda);font-size:15px}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.ext::after{content:" ↗";font-weight:800}
-.veja{margin-top:18px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--fg-muted)}
-.chip{border:1px solid var(--border-forte);background:var(--surface);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--accent);min-height:36px}
-/* tela desenhada */
-.tela{border:1px solid var(--border-forte);border-radius:14px;overflow:hidden;background:var(--surface-2);box-shadow:var(--sombra)}
-.tela-barra{display:flex;gap:6px;align-items:center;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--border)}
-.tela-barra i{width:9px;height:9px;border-radius:50%;background:var(--border-forte)}
-.tela-barra span{flex:1;margin-left:6px;font-size:12.5px;color:var(--fg-muted);background:var(--surface-2);border-radius:999px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tela-corpo{padding:14px;display:grid;gap:8px;font-size:13.5px}
-.tela-cap{font-size:12.5px;color:var(--fg-muted);padding:8px 12px;border-top:1px solid var(--border);background:var(--surface)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.mini{border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:10px 8px;font-weight:700;text-align:center;font-size:12.5px}
-.campo{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:7px 10px;display:flex;justify-content:space-between;gap:10px}
-.campo em{font-style:normal;color:var(--fg-muted);text-align:right}
-.btn-f{justify-self:start;background:var(--accent);color:var(--accent-fg);border-radius:8px;padding:6px 12px;font-weight:800;font-size:12.5px}
-.btn-f.sec{background:var(--surface);color:var(--accent);border:1px solid var(--accent)}
-.abas{display:flex;gap:6px;flex-wrap:wrap}.aba{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:5px 9px;font-weight:800;font-size:12px}
-.linha-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.alvo{outline:3px solid var(--alvo);outline-offset:1px;animation:pulsa 1.6s ease-in-out infinite}
-@keyframes pulsa{50%{outline-offset:4px}}
-/* perfis */
-.perf{margin-top:18px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}
-@media(max-width:900px){.perf{grid-template-columns:1fr}}
-.need{display:grid;gap:8px;padding:16px}
-.need label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer;min-height:48px;background:var(--surface)}
-.need input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
-.need label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
-.need small{display:block;font-weight:500;color:var(--fg-muted);font-size:13.5px}
-.saida{padding:18px}
-.saida h3{margin:0;font-size:19px;font-weight:800;color:var(--accent-escuro)}
-.vazio{color:var(--fg-muted);margin:8px 0 0}
-table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
-th{text-align:left;font-size:12.5px;color:var(--fg-muted);font-weight:700;padding:0 8px 6px;border-bottom:2px solid var(--accent)}
-td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.35}
-tbody tr:nth-child(even) td{background:var(--zebra)}
-td b{color:var(--accent-escuro)}
-td small{display:block;color:var(--fg-muted);font-size:12.5px;margin-top:2px}
-.just{margin-top:14px;border:1px dashed var(--border-forte);border-radius:12px;padding:12px 14px;background:var(--surface-2)}
-.just p{margin:6px 0 10px}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--border)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--fg-muted);font-size:12.5px}}
-/* perguntas */
-.busca{margin-top:16px;display:flex;gap:10px;align-items:center}
-.busca input{flex:1;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--border-forte);background:var(--surface);color:var(--fg);min-height:48px}
-.faq{margin-top:12px;display:grid;gap:8px}
-.faq details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:0 16px}
-.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style-position:outside;min-height:48px}
-.faq details[open] summary{color:var(--accent)}
-.faq details p{margin:0 0 14px;max-width:72ch}
-.conta{font-size:14px;color:var(--fg-muted)}
-.rodape{margin-top:44px;background:var(--surface);border-top:1px solid var(--border);font-size:13.5px;color:var(--fg-muted)}
-.rodape .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:18px 20px}
-.rodape p{margin:4px 0;max-width:70ch}
-.faixa-cores{display:flex;height:6px}.faixa-cores i{flex:1}
-.ok-msg{font-size:13.5px;color:var(--ok);font-weight:700;margin-left:6px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.in{width:100%;max-width:1180px;margin-inline:auto;padding-inline:max(16px,2.5vw)}
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#1d3352,#22506a 55%,#1e6a68);color:#fff}
+.topo .in{display:flex;align-items:center;gap:16px;min-height:68px;padding-block:10px}
+.marca{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left;color:#fff}
+.marca-n{font-size:24px;letter-spacing:-.02em;line-height:1}.marca-n b{font-weight:700}.marca-n span{font-weight:400}
+.barras{display:flex;align-items:flex-end;gap:2px;height:22px}.barras i{width:3.5px;border-radius:1px}
+.tit{border-left:1px solid rgba(255,255,255,.4);padding-left:14px;line-height:1.25;flex:1}
+.tit b{display:block;font-size:17px;font-weight:700}.tit span{font-size:13.5px;color:#d5e2ea}
+.topo nav{display:flex;gap:4px}
+.topo nav button{background:none;border:0;color:#fff;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.topo nav button:hover,.topo nav button[aria-current=page]{background:rgba(255,255,255,.15)}
+.topo svg{width:16px;height:16px}
+@media(max-width:860px){.topo .in{flex-wrap:wrap;gap:6px 12px}.tit{display:none}.marca{flex:1}.topo nav button{padding:8px;font-size:14px}}
+@media(max-width:470px){.topo nav button .t{font-size:13px}.marca-n{font-size:20px}.barras{display:none}.topo nav button svg{display:none}}
+main{flex:1}
+/* início */
+.ini{text-align:center;padding-block:clamp(34px,6vh,72px) 34px}
+.ini h1{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+.ini .lead{margin-top:12px;font-size:clamp(16px,1.6vw,19px);font-weight:600;color:var(--mut);text-wrap:balance}
+.etps{margin:38px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;max-width:1080px}
+.etp{position:relative;padding-inline:10px}
+.etp:not(:last-child)::before{content:"";position:absolute;top:31px;left:calc(50% + 44px);right:calc(-50% + 50px);height:2.5px;background:linear-gradient(90deg,var(--c),var(--line-2))}
+.etp:not(:last-child)::after{content:"";position:absolute;top:25px;right:calc(-50% + 42px);border-left:11px solid var(--line-2);border-block:7.5px solid transparent}
+.etp>button{background:none;border:0;padding:0;width:100%;border-radius:14px;display:grid;justify-items:center;gap:4px}
+.etp .bola{width:64px;height:64px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:25px;display:grid;place-items:center;transition:box-shadow .2s;margin-bottom:8px}
+.etp>button:hover .bola,.etp>button:focus-visible .bola{box-shadow:0 0 0 7px var(--bg),0 0 0 15px color-mix(in srgb,var(--c) 45%,transparent)}
+.etp b{font-size:18.5px;font-weight:700;line-height:1.25;text-wrap:balance}
+.etp small{font-size:14.5px;font-weight:600;color:var(--mut);line-height:1.4;text-wrap:balance}
+.etp em{font-style:normal;font-size:13.5px;color:var(--mut)}
+.lista-h{position:absolute;z-index:5;top:100%;left:50%;transform:translateX(-50%);width:280px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 44px -18px rgba(7,29,65,.45);padding:8px;text-align:left;opacity:0;visibility:hidden;transition:opacity .15s;margin-top:4px}
+@media(hover:hover){.etp:hover .lista-h,.etp:focus-within .lista-h{opacity:1;visibility:visible}}
+.lista-h button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;font-size:14.5px;line-height:1.35}
+.lista-h button:hover{background:var(--azul-soft)}.lista-h .mono{color:var(--mut);font-size:13px}
+.cta{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--lar);color:#fff;font-weight:700;font-size:16px;padding:12px 26px;min-height:48px;margin-top:34px;box-shadow:0 10px 22px -12px rgba(200,80,20,.8)}
+.cta:hover{background:#c25212}
+.atalhos{margin:40px auto 0;max-width:980px;border-top:1px solid var(--line);padding-top:22px}
+.atalhos h2{font-size:17px;font-weight:700}
+.chips{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:600;color:var(--link);min-height:44px}
+.chip:hover{border-color:var(--link)}
+.uteis{margin:30px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;font-size:14.5px}
+.uteis a{text-decoration:none}.uteis a:hover{text-decoration:underline}
+@media(max-width:760px){
+  .etps{grid-template-columns:1fr;gap:6px;max-width:420px;margin-top:26px}
+  .etp{padding:0}.etp:not(:last-child)::before{top:66px;bottom:-4px;left:30px;right:auto;width:2.5px;height:auto;background:var(--line-2)}.etp::after{display:none}
+  .etp>button{grid-template-columns:62px minmax(0,1fr);justify-items:start;text-align:left;column-gap:16px;padding-block:2px 16px}
+  .etp .bola{grid-row:span 3;width:60px;height:60px;margin:0}.lista-h{display:none}}
+/* migalha */
+.mig{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:15px;padding-block:14px;color:var(--mut)}
+.mig button{background:none;border:0;padding:4px 0;color:var(--link);font-weight:500}.mig button:hover{text-decoration:underline}
+/* índice + passo */
+.duas{display:grid;grid-template-columns:322px minmax(0,1fr);gap:28px;align-items:start;padding-bottom:44px}
+@media(max-width:980px){.duas{grid-template-columns:1fr;gap:12px}}
+.cartao{background:var(--card);border-radius:12px;box-shadow:var(--sombra)}
+.idx{padding:16px 0 14px}
+@media(min-width:981px){.idx-bt{display:none!important}}
+@media(min-width:981px) and (min-height:860px){.idx{position:sticky;top:84px}}
+.idx-bt{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:10px 16px;font-weight:700;min-height:48px;text-align:left}
+@media(max-width:980px){.idx[data-aberto=nao]{display:none}}
+.grp{padding:10px 16px 12px;position:relative}
+.grp+.grp{border-top:1px solid var(--line)}
+.grp-t{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;margin-bottom:6px}
+.grp-t .mono{flex:none;min-width:34px;height:25px;padding-inline:6px;border-radius:999px;display:grid;place-items:center;font-size:13px;background:var(--fut);color:var(--fut-tx);border:1px solid var(--line-2);letter-spacing:0}
+.grp.em .grp-t .mono{background:var(--feito);border-color:var(--feito);color:#fff}
+.grp:not(.em) .grp-t{color:var(--mut)}
+.grp-b{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:3px 0;min-height:36px;font-weight:600;font-size:14.5px;color:var(--link)}.grp-b:hover{text-decoration:underline}.grp-b .mono{flex:none;min-width:34px;height:25px;border-radius:999px;display:grid;place-items:center;font-size:13px;background:var(--azul-soft);color:var(--azul)}.grp-b i{margin-left:auto;font-style:normal}
+.grp.fech{padding-block:6px}
+.grp ol{list-style:none;padding:0 0 0 36px;position:relative}
+.grp ol::before{content:"";position:absolute;left:16px;top:-6px;bottom:16px;width:1.5px;background:var(--line-2)}
+.grp li{position:relative}
+.grp li::before{content:"";position:absolute;left:-20px;top:50%;width:18px;height:1.5px;background:var(--line-2)}
+.psb{position:relative;display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:5px 8px 5px 2px;font-size:14.5px;line-height:1.3;color:var(--fut-tx);border-radius:10px 0 0 10px;min-height:34px}
+.psb .mono{flex:none;min-width:34px;padding:2px 6px;border-radius:999px;text-align:center;font-size:12.5px;background:var(--fut);color:var(--fut-tx);border:1px solid var(--line-2)}
+.psb:hover{color:var(--ink);text-decoration:underline}
+.psb.visto{color:var(--feito-tx)}.psb.visto .mono{background:var(--feito);border-color:var(--feito);color:#fff}
+.psb[aria-current=step]{background:var(--lar);color:#fff;font-weight:700;width:calc(100% + 16px);text-decoration:none}
+.psb[aria-current=step] .mono{background:#fff;border-color:#fff;color:#a8430c}
+@media(min-width:981px){.psb[aria-current=step]::after{content:"";position:absolute;left:calc(100% - .5px);top:0;bottom:0;width:22px;background:var(--lar);clip-path:polygon(0 0,100% 50%,0 100%)}}
+.prog{margin:4px 16px 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;display:flex;gap:8px;align-items:center}
+.prog i{flex:1;height:7px;border-radius:9px;background:var(--fut);overflow:hidden}.prog i u{display:block;height:100%;background:var(--feito);border-radius:9px}
+/* passo */
+.ps{padding:clamp(18px,2.4vw,28px)}
+.ps-et{font-size:13.5px;font-weight:700;color:var(--lar-2)}
+.ps h1{font-size:clamp(22px,2.5vw,29px);font-weight:800;letter-spacing:-.015em;line-height:1.15;margin-top:2px;text-wrap:balance}
+.ps .obj{margin-top:6px;color:var(--mut);max-width:70ch}
+.acs{margin-top:18px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;list-style:none;padding:0}
+@media(max-width:760px){.acs{grid-template-columns:1fr;gap:10px}}
+.ac{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 6px rgba(7,29,65,.1);padding:12px 14px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;line-height:1.45}
+.ac:first-child{border-left:3px solid var(--azul)}
+.ac>span:first-child{width:30px;height:30px;border-radius:50%;background:var(--azul-soft);color:var(--azul);font-weight:700;display:grid;place-items:center}
+.ac h3{font-size:16px;font-weight:700;line-height:1.3}
+.ac p{margin-top:2px;color:var(--mut)}.ac p b{color:var(--ink)}
+.ac:not(:last-child)::after{content:"›";position:absolute;right:-11px;top:50%;translate:0 -50%;color:var(--mut);font-weight:700}
+@media(max-width:760px){.ac:not(:last-child)::after{display:none}}
+.vis{margin-top:20px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:var(--mut)}
+.vis svg{width:20px;height:20px;color:var(--link)}
+.mons{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.mon{flex:1 1 340px;max-width:620px;margin:0}
+.mons.duplo{gap:20px}.mons.duplo .mon{flex-basis:290px;max-width:440px}
+.mon figcaption{text-align:center;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:8px}
+.mon figcaption b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--azul-soft);color:var(--azul);font-size:13px;margin-right:7px}
+.vidro{border:7px solid #15181e;border-radius:10px;background:var(--tela);box-shadow:0 22px 34px -24px rgba(7,20,45,.7);overflow:hidden}
+:root[data-theme=dark] .vidro{border-color:#46506c}
+.pe-mon{width:46px;height:26px;margin:0 auto;background:linear-gradient(90deg,#aeb5bf,#e3e7ec 45%,#a7aeb8)}
+.base-mon{width:130px;height:6px;margin:0 auto;border-radius:3px;background:linear-gradient(#d4d9df,#a7aeb8)}
+.url{display:flex;align-items:center;gap:6px;padding:7px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.url i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
+.url span{flex:1;margin-left:6px;background:var(--tela);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl{padding:16px;display:grid;gap:9px;align-content:start;font-size:14px;line-height:1.4;min-height:210px}
+.tl h4{margin:0;font-size:16px;font-weight:800}
+.cp{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line-2);border-radius:7px;padding:8px 12px}
+.cp em{font-style:normal;color:var(--mut);text-align:right}.cp.rec{margin-left:18px}.cp.rec2{margin-left:36px}
+.bf{justify-self:start;display:inline-flex;align-items:center;gap:6px;background:#1351b4;color:#fff;border-radius:999px;padding:7px 16px;font-weight:700;font-size:13.5px}
+.bf.v{background:var(--card);color:var(--link);box-shadow:inset 0 0 0 1.5px var(--link)}
+.lf{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.lf.fim{justify-content:flex-end}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gr span{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:15px 6px;text-align:center;font-weight:700;font-size:13px}
+.ab{border:1px solid var(--line-2);background:var(--card);border-radius:7px;padding:5px 10px;font-weight:700;font-size:13px}
+.ab.on{background:var(--azul-soft);color:var(--azul)}
+.alvo{outline:3px solid var(--alvo);outline-offset:2px;animation:pulsa 1.8s ease-in-out infinite}
+@keyframes pulsa{50%{outline-offset:5px}}
+.niv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.niv div{border-radius:10px;padding:16px 8px;background:var(--card);border:1px solid var(--line);font-weight:700}.niv small{display:block;font-weight:600;margin-top:4px;font-size:13px}
+.flx{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;text-align:center;font-weight:700;font-size:13.5px;padding-block:14px}
+.flx div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 8px}.flx small{display:block;font-weight:500;color:var(--mut);margin-top:3px;font-size:13px}
+.leg{margin-top:10px;text-align:center;font-size:13px;color:var(--mut)}
+.nt{margin-top:18px;background:var(--nota);color:var(--nota-tx);border-radius:10px;padding:13px 16px;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;font-size:15.5px}
+.nt i{width:26px;height:26px;border-radius:50%;background:var(--alvo);color:#2b2000;font-style:normal;font-weight:800;display:grid;place-items:center}
+.lks{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.bt{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--link);color:var(--link);background:var(--card);font-weight:700;font-size:15px;text-decoration:none}
+.bt:hover{background:var(--azul-soft)}.ext::after{content:"↗"}
+.np{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.np .prox{justify-self:end;background:var(--lar);border-color:var(--lar);color:#fff}.np .prox:hover{background:#c25212}
+.pts{display:flex;gap:6px}.pts i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}.pts i.on{background:var(--azul);width:20px;border-radius:9px}
+@media(max-width:600px){.np{grid-template-columns:1fr 1fr}.pts{display:none}.np .bt{padding-inline:14px;font-size:14.5px}}
+/* escolhedor */
+.need{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.need{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.need{grid-template-columns:1fr}}
+.need label{display:flex;gap:11px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px;font-weight:700;font-size:15px;line-height:1.3;cursor:pointer}
+.need label:has(input:checked){border-color:var(--link);background:var(--azul-soft)}
+.need input{width:20px;height:20px;margin:0;accent-color:#1351b4;flex:none}
+.need small{display:block;font-weight:500;color:var(--mut);font-size:13.5px;margin-top:2px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);padding:0 10px 7px;border-bottom:2px solid var(--azul)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}td small{display:block;color:var(--mut);font-size:13.5px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
+.just{margin-top:16px;border:1px dashed var(--line-2);border-radius:10px;padding:13px 16px;background:var(--soft)}.just p{margin:5px 0 11px}
+.vz{margin-top:16px;color:var(--mut)}
+/* dúvidas */
+.duv{max-width:900px;margin-inline:auto;margin-bottom:44px;padding:clamp(18px,3vw,32px)}
+.duv input{width:100%;margin-top:16px;font:inherit;font-size:16px;padding:12px 16px;border-radius:10px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);min-height:48px}
+.duv details{border-bottom:1px solid var(--line)}.duv summary{cursor:pointer;font-weight:700;padding:14px 0}.duv details p{padding-bottom:16px;color:var(--ink-2);max-width:74ch}
+.conta{margin-top:10px;font-size:14px;color:var(--mut);min-height:21px}
+/* rodapé */
+.rod{background:var(--card);border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.rod .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 34px;padding-block:16px 18px}
+.rod strong{color:var(--ink);font-size:15px}.rod p{max-width:74ch}.rod p+p{margin-top:4px}
+@media(prefers-reduced-motion:no-preference){.surge{animation:sobe .4s ease both}.etp{animation:sobe .45s ease both;animation-delay:calc(var(--i)*.12s)}@keyframes sobe{from{opacity:0;transform:translateY(10px)}}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<section class="abre"><div class="in">
-  <h1>Resolva o seu acesso ao SPUnet</h1>
-  <p>O SPUnet, a Plataforma Integrada de Gestão do Patrimônio da União, é o sistema da Secretaria do Patrimônio da União onde ficam os dados dos imóveis da União.</p>
-  <ol class="rota">
-    <li style="--c:#7ad19a"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="9" width="30" height="27" rx="4" fill="#fff"/><rect x="17" y="5" width="10" height="7" rx="2" fill="#7ad19a"/><circle cx="22" cy="20" r="5" fill="#1b2b85"/><path d="M13 32c2-5 16-5 18 0" stroke="#1b2b85" stroke-width="3" fill="none"/></svg><b><em>1</em> Conta gov.br</b><span>prata ou ouro</span></li>
-    <li style="--c:#9fc0ff"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="5" width="26" height="34" rx="3" fill="#fff"/><path d="M14 14h16M14 20h16M14 26h10" stroke="#1b2b85" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="33" r="7" fill="#9fc0ff"/><path d="M28 33h6M31 30v6" stroke="#1b2b85" stroke-width="2.5" stroke-linecap="round"/></svg><b><em>2</em> Pedido no Acessos</b><span>um perfil por módulo</span></li>
-    <li style="--c:#ffd75e"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="14" r="7" fill="#fff"/><path d="M8 38c2-10 26-10 28 0" fill="#fff"/><circle cx="33" cy="30" r="8" fill="#ffd75e"/><path d="M29.5 30l2.5 2.5 5-5" stroke="#1b2b85" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b><em>3</em> Aprovação</b><span>pelo administrador do seu órgão</span></li>
-    <li style="--c:#ffb27a"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 17 22 7l16 10z" fill="#fff"/><rect x="9" y="18" width="26" height="19" fill="#fff"/><rect x="18" y="24" width="8" height="13" fill="#ffb27a"/><path d="M5 38h34" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><b><em>4</em> Uso no SPUnet</b><span>o módulo abre</span></li>
-  </ol>
-  <div class="alerta" role="note"><i>!</i><div><b>Antes de tudo: o seu órgão tem Administrador de Acessos?</b>É ele quem aprova os pedidos da equipe. Sem administrador, nenhum pedido do órgão anda. <button type="button" data-ir="sem-administrador">Veja o que fazer se não houver</button>.</div></div>
-</div></section>
-
-<main>
-  <section class="blk in" id="balcao" aria-labelledby="t-balcao">
-    <h2 id="t-balcao">O que está acontecendo com você?</h2>
-    <div class="balcao">
-      <nav class="cartao sits" id="sits" aria-label="Situações"></nav>
-      <article class="cartao resp" id="resp" aria-live="polite"></article>
-    </div>
-  </section>
-
-  <section class="blk in" id="perfis" aria-labelledby="t-perfis">
-    <h2 id="t-perfis">Qual perfil pedir</h2>
-    <p class="sub">Não existe perfil com acesso a todos os módulos: cada módulo pede um perfil específico.</p>
-    <div class="perf">
-      <div class="cartao need" id="need" role="group" aria-label="O que você precisa fazer"></div>
-      <div class="cartao saida" id="saida"></div>
-    </div>
-  </section>
-
-  <section class="blk in" id="perguntas" aria-labelledby="t-faq">
-    <h2 id="t-faq">Perguntas frequentes</h2>
-    <div class="busca"><input id="q" type="search" placeholder="Procure: senha, unidade, prazo, cadastro…" aria-label="Procurar nas perguntas"><span class="conta" id="conta"></span></div>
-    <div class="faq" id="faq"></div>
-  </section>
-</main>
-
-<footer class="rodape">
-  <div class="in">
-    <div>
-      <p><b>Fonte:</b> páginas "Como acessar" da Transformação Digital da SPU no gov.br (atualizadas em 18/06/2026), perguntas frequentes do SPUnet (22/05/2026), FAQs do sistema Acessos (18/03/2026), o serviço de cadastro de administrador na CentralGov e os vídeos tutoriais da SPU, lidos em dezembro de 2026. Se o sistema mudar, valem as <a class="ext" href="https://www.gov.br/gestao/pt-br/assuntos/patrimonio-da-uniao/transformacao-digital/como-acessar" target="_blank" rel="noopener noreferrer">páginas oficiais</a>.</p>
-      <p>As telas deste guia são desenhos para mostrar onde clicar, com dados fictícios. Não são cópias do sistema.</p>
-      <p>É servidor da SPU? Use o <a class="ext" href="https://spu-projetoseprocessos.github.io/acesso-spunet-spu/" target="_blank" rel="noopener noreferrer">guia para servidores da SPU</a>.</p>
-    </div>
-    <div style="text-align:right"><b>CGGES — Escritório de Processos</b><br>Secretaria do Patrimônio da União<br>Dezembro de 2026</div>
+<header class="topo"><div class="in">
+  <button type="button" class="marca" data-ir="inicio" aria-label="SPUGuias: voltar ao início">
+    <span class="marca-n"><b>SPU</b><span>Guias</span></span>
+    <span class="barras" aria-hidden="true"><i style="height:10px;background:#3f7fe0"></i><i style="height:16px;background:#2e9e4f"></i><i style="height:22px;background:#f2b705"></i><i style="height:15px;background:#e8771f"></i><i style="height:8px;background:#3f7fe0"></i></span>
+  </button>
+  <div class="tit"><b>Guia de Acesso ao SPUnet</b><span>Para órgãos e entidades que ocupam imóveis da União</span></div>
+  <nav aria-label="Principal">
+    <button type="button" data-ir="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span class="t">Início</span></button>
+    <button type="button" data-ir="duvidas"><span class="t">Dúvidas</span></button>
+    <button type="button" id="tema" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><span class="t">Modo escuro</span></button>
+  </nav>
+</div></header>
+<main id="app"></main>
+<footer class="rod"><div class="in">
+  <div>Desenvolvido por<br><strong>CGGES — Escritório de Processos</strong><br>Secretaria do Patrimônio da União</div>
+  <div>
+    <p>É servidor da SPU? Use o <a class="ext" href="https://spu-projetoseprocessos.github.io/acesso-spunet-spu/" target="_blank" rel="noopener noreferrer">guia para servidores da SPU</a>.</p>
+    <p>Fonte: páginas oficiais da SPU no gov.br, CentralGov e vídeos tutoriais, lidos em dezembro de 2026. Se o sistema mudar, valem as <a class="ext" href="https://www.gov.br/gestao/pt-br/assuntos/patrimonio-da-uniao/transformacao-digital/como-acessar" target="_blank" rel="noopener noreferrer">páginas oficiais</a>. As telas são desenhos com dados fictícios.</p>
   </div>
-  <div class="faixa-cores" aria-hidden="true"><i style="background:var(--marca-1)"></i><i style="background:var(--marca-2)"></i><i style="background:var(--marca-3)"></i><i style="background:var(--marca-4)"></i></div>
-</footer>
-
+</div></footer>
 <script>
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const guarda = { le: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, poe: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+/* tema: respeita o do sistema até a pessoa escolher */
+const raiz = document.documentElement;
+function tema(t) { raiz.dataset.theme = t; const b = $("#tema"); b.setAttribute("aria-pressed", String(t === "dark")); b.querySelector(".t").textContent = t === "dark" ? "Modo claro" : "Modo escuro"; }
+tema(guarda.le("guia-spunet-tema") || raiz.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"));
+$("#tema").addEventListener("click", () => { const n = raiz.dataset.theme === "dark" ? "light" : "dark"; tema(n); guarda.poe("guia-spunet-tema", n); });
+
+/* conteúdo herdado da versão publicada */
 const L = {
   spunet: ["https://spunet.sistema.gov.br/", "Abrir o SPUnet"],
   central: ["https://centralgov.gestao.gov.br/", "Abrir a CentralGov"],
@@ -215,170 +243,6 @@ const L = {
   vAprov: ["https://www.youtube.com/watch?v=sTrQ0HfvDrY", "Vídeo oficial: aprovação de pedidos"],
   vGeral: ["https://www.youtube.com/watch?v=gxyyMB2ClB4", "Vídeo oficial: o sistema Acessos"]
 };
-const link = k => '<a class="bt alt ext" href="' + L[k][0] + '" target="_blank" rel="noopener noreferrer">' + esc(L[k][1]) + "</a>";
-
-/* telas desenhadas: [endereço, conteúdo, legenda] */
-const CPF = "•••.•••.•••-••";
-const TELA = {
-  inicio: ["spunet.sistema.gov.br", '<div class="cards">' + ["Cadastro", "Avaliação", "Destinação", "Contratos", "Serviços", "Acessos"].map(n => '<div class="mini' + (n === "Acessos" ? " alvo" : "") + '">' + n + "</div>").join("") + '</div><span class="btn-f sec">Entrar com gov.br</span>', "A página inicial reúne os módulos em cartões. Os pedidos de acesso ficam no cartão Acessos."],
-  comecar: ["spunet.sistema.gov.br · Acessos", '<div class="abas"><span class="aba alvo">POR ONDE COMEÇAR</span></div><span class="btn-f alvo">Solicitar Cadastro e Primeiro Acesso</span><div class="campo">Já tem cadastro? <em>Entrar com gov.br</em></div>', "Na aba Por onde começar fica o botão do primeiro acesso."],
-  form: ["Acessos · Solicitar cadastro", '<div class="campo">CPF <em>' + CPF + '</em></div><div class="campo">Nome completo <em>Maria Exemplo</em></div><div class="campo">E-mail <em>maria@exemplo.gov.br</em></div><div class="campo">☐ Não sou um robô</div><span class="btn-f alvo">Enviar</span>', "Preencha todos os campos. A verificação e o botão Enviar ficam no fim do formulário."],
-  email: ["sua caixa de e-mail", '<div class="campo" style="display:block"><b>Sistema Acessos</b><br>Para finalizar o seu cadastro, siga o link abaixo.<br><br><span class="btn-f alvo" style="display:inline-block">Clique aqui para continuar</span></div>', "Não achou a mensagem? Procure na caixa de spam."],
-  pedido: ["Acessos · Selecione abaixo os acessos desejados", '<div class="campo">Sistema <em>Sistema Unificado</em></div><div class="campo">Módulo <em>Incorporação</em></div><div class="campo">Unidade <em>Ministério Exemplo</em></div><div class="campo">Perfil <em>Consultar Imóveis</em></div><div class="campo">Justificativa <em>para que você precisa</em></div><div class="linha-f"><span class="btn-f sec alvo">Associar</span><span style="color:var(--fg-muted)">repita para cada perfil</span></div><span class="btn-f">Enviar Solicitação(ões)</span>', "Unidade é o nome do órgão, não do seu setor. Cada perfil entra na lista quando você clica em Associar."],
-  menu: ["Acessos · Menu Principal", '<div class="campo">☰ Menu Principal</div><div class="campo" style="margin-left:14px">Acessos ›</div><div class="campo alvo" style="margin-left:28px">Solicitar Acesso</div><div class="campo" style="margin-left:28px">Consultar Solicitação</div>', "O menu principal fica no canto superior esquerdo."],
-  meus: ["Acessos · Meus Acessos", '<div class="linha-f" style="justify-content:flex-end"><span class="aba">Home</span><span class="aba">Usuário</span><span class="aba alvo">🔑 Meus Acessos</span><span class="aba">Sair</span></div><div class="campo">Perfis associados <em>o que já está liberado</em></div><div class="campo">Acessos pendentes <em>Ver lista</em></div><div class="campo">Acessos recusados</div><div class="campo">Histórico de acessos</div>', "Em Acessos pendentes › Ver lista aparece para qual e-mail o pedido foi enviado."],
-  aprovar: ["Acessos · Consultar Solicitação", '<div class="campo">CPF ou nome do usuário <em>Maria Exemplo</em></div><div class="campo">Data inicial / final <em>01/12 a 09/12</em></div><span class="btn-f">Consultar</span><div class="campo">Maria Exemplo · Incorporação · Consultar Imóveis <em>🔍 <span class="alvo" style="padding:0 4px;border-radius:4px">✎ Tratar</span></em></div><div class="campo">Decisão <em>De acordo · Recusar</em></div><div class="campo">Justificativa <em>motivo da decisão</em></div><span class="btn-f alvo">Responder</span>', "A lupa mostra os detalhes do pedido; o lápis abre a decisão."],
-  admin: ["centralgov.gestao.gov.br/formulario/PU011", '<div class="campo">Patrimônio da União › SPUnet › Acessos e erros</div><div class="campo alvo">Cadastro de Administrador de acesso no Órgão/Entidade - SPU</div><div class="linha-f"><span class="aba">1 Orientações</span><span class="aba">2 Dados da solicitação</span><span class="aba">3 Revisão e envio</span></div><span class="btn-f">Iniciar solicitação</span>', "O formulário tem três etapas. Ao entrar com o gov.br, os dados de contato já vêm preenchidos."],
-  central: ["centralgov.gestao.gov.br", '<div class="campo">Patrimônio da União ›</div><div class="campo" style="margin-left:14px">Plataforma Integrada de Gestão do Patrimônio da União - SPUnet ›</div><div class="campo alvo" style="margin-left:28px">Acessos e erros</div>', "A CentralGov é a central de atendimento do Ministério. Chamados do SPUnet ficam em Acessos e erros."]
-};
-
-/* situações: passo = [texto, tela] */
-const SIT = [
-  { id: "primeiro-acesso", rot: "Nunca entrei e preciso usar", sub: "primeiro acesso", t: "Primeiro acesso, do zero",
-    p: "São sete passos. Os dois primeiros você confere antes de abrir o sistema.",
-    passos: [
-      ["<b>Confirme que o seu órgão tem Administrador de Acessos.</b> Pergunte à sua chefia ou à área de patrimônio. É essa pessoa que vai aprovar o seu pedido.", null],
-      ["<b>Tenha a conta gov.br nível prata ou ouro.</b> O SPUnet não tem senha própria: entra-se com o CPF e a senha do gov.br.", null],
-      ["Abra <span class=mono>spunet.sistema.gov.br</span> e clique no cartão <b>Acessos</b>.", "inicio"],
-      ["Na aba <b>Por onde começar</b>, clique em <b>Solicitar Cadastro e Primeiro Acesso</b>.", "comecar"],
-      ["Preencha todos os campos, marque <b>Não sou um robô</b> e clique em <b>Enviar</b>.", "form"],
-      ["Abra o e-mail que você informou e clique em <b>Clique aqui para continuar</b>.", "email"],
-      ["Na tela <b>Finalização do Cadastro</b>, complete os seus dados. Em <b>Selecione abaixo os acessos desejados</b>, peça cada perfil, clique em <b>Associar</b> e, no fim, em <b>Enviar Solicitação(ões)</b>. Não sabe qual perfil? Use a seção Qual perfil pedir, mais abaixo.", "pedido"]
-    ],
-    nota: "Pronto: agora é aguardar a aprovação. Acompanhe em Meus Acessos, o ícone de chave no alto da tela.",
-    links: ["spunet", "vAtiv"], veja: ["qual-perfil", "pedido-parado", "erro"] },
-  { id: "nao-vejo-nada", rot: "Entrei com gov.br e não aparece nada", sub: "falta perfil", t: "Entrar não é ter acesso",
-    p: "Com o gov.br você passa da porta. Cada módulo só abre com um perfil aprovado para ele.",
-    passos: [
-      ["Entre no SPUnet, abra o cartão <b>Acessos</b> e clique em <b>Meus Acessos</b>, o ícone de chave no alto, à direita.", "meus"],
-      ["Se o perfil está em <b>Acessos pendentes</b>, falta a aprovação. Veja a situação \"Meu pedido está parado\".", null],
-      ["Se está em <b>Acessos recusados</b>, peça de novo com uma justificativa mais clara, ou fale com quem recusou.", null],
-      ["Se não há nada, você ainda não pediu: siga \"Já uso, preciso de outro perfil\". Se nunca ativou o usuário, siga \"Nunca entrei e preciso usar\".", null]
-    ],
-    nota: "Quem tem só Consultar Imóveis vê o cadastro, mas não a avaliação. Não existe perfil que veja tudo.",
-    links: ["spunet"], veja: ["pedido-parado", "novo-perfil", "primeiro-acesso"] },
-  { id: "novo-perfil", rot: "Já uso, preciso de outro perfil", sub: "sem refazer o cadastro", t: "Pedir mais um perfil",
-    p: "Quem já ativou o usuário não refaz o cadastro: só pede o perfil novo.",
-    passos: [
-      ["Abra <span class=mono>spunet.sistema.gov.br</span>, clique em <b>Entrar com gov.br</b> e informe o CPF e a senha do gov.br. Depois, clique no cartão <b>Acessos</b>.", "inicio"],
-      ["No <b>Menu Principal</b>, no canto superior esquerdo, vá em <b>Acessos › Solicitar Acesso</b>.", "menu"],
-      ["Em <b>Solicitar Novo Perfil</b>, preencha Sistema, Módulo, Unidade, Perfil e Justificativa, e clique em <b>Associar</b>. Repita para cada perfil.", "pedido"],
-      ["Clique em <b>Enviar Solicitação(ões)</b> e acompanhe em <b>Meus Acessos › Acessos pendentes</b>.", "meus"]
-    ],
-    links: ["spunet", "vPerf"], veja: ["qual-perfil", "pedido-parado"] },
-  { id: "qual-perfil", rot: "Não sei qual perfil pedir", sub: "cadastro, avaliação, utilização", t: "O perfil depende do que você vai fazer",
-    p: "Peça o perfil pelo que você precisa fazer, não pelo nome do módulo. O escolhedor mais abaixo monta a lista e a justificativa.",
-    passos: [
-      ["Ver os dados do imóvel: <b>Consultar Imóveis</b>, no módulo <b>Incorporação</b>. É o nome do Cadastro dentro do Acessos.", null],
-      ["Atualizar os dados: <b>Cadastrador de Imóveis</b> e também <b>Consulta Pessoa</b>, que fica no sistema <b>SPU – Barramento</b>.", null],
-      ["Ver o valor do imóvel: <b>Apoio</b>, no módulo <b>Avaliação</b>. Quem aprova é a SPU.", null],
-      ["Cuidar da utilização do imóvel: <b>Gestão da Utilização - UG Externa</b>, que no formulário fica sob o rótulo <b>Gestão de Contratos de Cessão</b>.", null]
-    ],
-    acao: ["Abrir o escolhedor de perfis", "#perfis"], veja: ["novo-perfil", "primeiro-acesso"] },
-  { id: "pedido-parado", rot: "Meu pedido está parado", sub: "ninguém aprova", t: "Quem está segurando o seu pedido",
-    p: "Não existe prazo fixado para a aprovação. O caminho é descobrir quem aprova e falar com essa pessoa.",
-    passos: [
-      ["Em <b>Meus Acessos › Acessos pendentes › Ver lista</b>, veja para qual e-mail o pedido foi enviado. É o do Administrador de Acessos do seu órgão.", "meus"],
-      ["Fale com essa pessoa. A aprovação é feita um pedido por vez, e ela pode não ter visto o seu.", null],
-      ["Perfis de <b>Avaliação</b> (Apoio, Técnico de Avaliação, Chefia) são aprovados pela equipe de avaliação da SPU, não pelo seu órgão. Se o atraso é num deles, abra chamado na CentralGov.", null],
-      ["O <b>Consulta Pessoa</b> só é aprovado se o órgão tiver administrador também no módulo Barramento.", null]
-    ],
-    nota: "Se ninguém do seu órgão é administrador, o pedido não tem para onde ir. Veja \"Meu órgão não tem administrador\".",
-    links: ["central"], veja: ["sem-administrador", "erro"] },
-  { id: "sem-administrador", rot: "Meu órgão não tem administrador", sub: "ou fui indicado para ser", t: "Cadastrar o Administrador de Acessos do órgão",
-    p: "O administrador é um servidor do próprio órgão que aprova os pedidos da equipe. Quem pede o cadastro à SPU é ele mesmo, por um formulário da CentralGov.",
-    passos: [
-      ["<b>Quem pede é o próprio servidor</b> que vai ser administrador: alguém em <b>função de chefia</b>, com atribuições ligadas à gestão do patrimônio do órgão.", null],
-      ["Antes de tudo, ele <b>ativa o próprio usuário</b> no SPUnet, como em \"Nunca entrei e preciso usar\". Sem usuário ativo, o pedido não segue.", "comecar"],
-      ["Abre na CentralGov o serviço <b>Cadastro de Administrador de acesso no Órgão/Entidade - SPU</b> (link abaixo), lê as orientações e clica em <b>Iniciar solicitação</b>. Entra com o gov.br: os dados de contato vêm preenchidos.", "admin"],
-      ["Informa as <b>UGs executoras</b> em que vai atuar (pode digitar ou anexar a lista) e os <b>módulos</b> em que vai autorizar acessos. As orientações da SPU pedem também cargo, matrícula e os estados de atuação da UG.", null],
-      ["Revisa, marca <b>Declaro que li e concordo</b> e envia. Acompanha o pedido em <b>Minhas solicitações</b>, na própria CentralGov.", null],
-      ["A SPU analisa e cadastra o administrador nas UGs pedidas. A partir daí, ele aprova os pedidos da equipe: veja \"Sou administrador e preciso aprovar\".", null]
-    ],
-    nota: "Não é preciso administrador para o módulo Avaliação: esses pedidos a SPU aprova direto. Já o Consulta Pessoa, exigido para registrar o CPF ou CNPJ do proprietário e para lançar avaliação, só é aprovado se o órgão tiver administrador também no Barramento.",
-    links: ["pu011"], veja: ["aprovar", "primeiro-acesso"] },
-  { id: "aprovar", rot: "Sou administrador e preciso aprovar", sub: "pedidos da minha equipe", t: "Aprovar os pedidos da equipe",
-    p: "Cada pedido é tratado um por vez, com uma decisão e uma justificativa.",
-    passos: [
-      ["Abra <span class=mono>spunet.sistema.gov.br</span>, cartão <b>Acessos</b>, <b>Entrar com gov.br</b>.", "inicio"],
-      ["No <b>Menu Principal</b>, vá em <b>Acessos › Consultar Solicitação</b>.", "menu"],
-      ["Filtre por CPF ou nome do usuário e por data, e clique em <b>Consultar</b>. Aparecem os pedidos pendentes, negados e autorizados.", "aprovar"],
-      ["Na <b>lupa</b>, veja os detalhes. No <b>lápis (Tratar)</b>, escolha <b>De acordo</b> ou <b>Recusar</b>, escreva a justificativa e clique em <b>Responder</b>.", "aprovar"],
-      ["Depois de cada resposta, confira se sobrou outro pedido pendente.", null]
-    ],
-    nota: "No rótulo Gestão de Contratos de Cessão, o administrador de um órgão só aprova Gestão da Utilização - UG Externa. Perfis de Avaliação não passam por você: quem aprova é a SPU.",
-    links: ["spunet", "vAprov"], veja: ["sem-administrador"] },
-  { id: "erro", rot: "Deu erro ou o e-mail não chegou", sub: "no cadastro ou no pedido", t: "Quando algo dá errado",
-    p: "Faça nesta ordem: a maioria se resolve nos dois primeiros passos.",
-    passos: [
-      ["O e-mail de ativação não chegou? Procure na <b>caixa de spam</b>.", "email"],
-      ["Deu erro numa tela? Tente de novo numa <b>janela anônima</b> do navegador.", null],
-      ["Continuou: abra um chamado na <b>CentralGov</b>, em Patrimônio da União › SPUnet › <b>Acessos e erros</b>.", "central"],
-      ["No chamado, mande a captura da tela com o erro e os dados que a SPU pede: CPF, nome, e-mail, telefone, cargo, matrícula, departamento, nome do órgão, número e nome da UG executora e os módulos que vai usar.", null]
-    ],
-    links: ["central"], veja: ["conta-govbr", "pedido-parado"] },
-  { id: "conta-govbr", rot: "Minha conta gov.br não entra", sub: "senha ou nível da conta", t: "A conta gov.br",
-    p: "O SPUnet usa só o login do gov.br. Problema de senha ou de nível se resolve no próprio gov.br.",
-    passos: [
-      ["A conta precisa ser <b>prata ou ouro</b>. Conta bronze não entra no sistema Acessos.", null],
-      ["Não tem conta? Crie em gov.br, com o seu CPF.", null],
-      ["Para subir o nível da conta ou recuperar a senha, siga as orientações da página de dúvidas do gov.br.", null]
-    ],
-    links: ["criar", "duvgov"], veja: ["primeiro-acesso"] },
-  { id: "desativado", rot: "Fui desativado ou mudei de função", sub: "reativar ou trocar perfis", t: "Usuário desativado ou função nova",
-    p: "Perfis podem ser revogados quando deixam de combinar com as suas atividades.",
-    passos: [
-      ["Para <b>reativar</b> ou atualizar o seu usuário, abra um chamado na <b>CentralGov</b>.", "central"],
-      ["Mudou de função? Peça os perfis que a função nova exige, como em \"Já uso, preciso de outro perfil\".", null]
-    ],
-    links: ["central"], veja: ["novo-perfil"] },
-  { id: "lista-imoveis", rot: "Preciso da lista de imóveis do meu órgão", sub: "relatório", t: "Lista de imóveis do órgão",
-    p: "O SPUnet não gera listas nem relatórios.",
-    passos: [
-      ["Use a <b>Transparência Ativa</b> da SPU: filtre pela sua UG e gere a relação dos imóveis sob a gestão do órgão.", null]
-    ],
-    links: ["transp"], veja: ["qual-perfil"] }
-];
-
-/* balcão */
-let atual = SIT[0], passo = 0;
-$("#sits").innerHTML = SIT.map(s => '<button type="button" class="sit" data-sit="' + s.id + '"><span>' + esc(s.rot) + "<small>" + esc(s.sub) + "</small></span></button>").join("");
-function telaHTML(k) {
-  const t = TELA[k];
-  return '<div class="tela" aria-label="Desenho da tela: onde clicar"><div class="tela-barra"><i></i><i></i><i></i><span>' + esc(t[0]) + '</span></div><div class="tela-corpo">' + t[1] + '</div><div class="tela-cap">' + esc(t[2]) + "</div></div>";
-}
-function desenhar() {
-  const s = atual, temTela = s.passos.some(p => p[1]);
-  const pk = s.passos[passo][1];
-  let h = "<h3>" + esc(s.t) + "</h3><p>" + esc(s.p) + "</p>";
-  h += '<div class="rot' + (temTela ? "" : " sem-tela") + '"><div><ol class="passos">' + s.passos.map((p, i) => '<li><button type="button" data-passo="' + i + '"' + (i === passo ? ' aria-current="true"' : "") + ">" + p[0] + "</button></li>").join("") + "</ol>";
-  if (s.passos.length > 1) h += '<div class="navp"><button type="button" class="bt alt" data-mov="-1"' + (passo === 0 ? " disabled" : "") + '>Passo anterior</button><button type="button" class="bt" data-mov="1"' + (passo === s.passos.length - 1 ? " disabled" : "") + ">Próximo passo</button></div>";
-  h += "</div>" + (temTela ? (pk ? telaHTML(pk) : "<div></div>") : "") + "</div>";
-  if (s.nota) h += '<div class="nota">' + esc(s.nota) + "</div>";
-  if (s.links || s.acao) h += '<div class="links">' + (s.acao ? '<a class="bt" href="' + s.acao[1] + '">' + esc(s.acao[0]) + "</a>" : "") + (s.links || []).map(link).join("") + "</div>";
-  if (s.veja) h += '<div class="veja">Veja também:' + s.veja.map(id => '<button type="button" class="chip" data-ir="' + id + '">' + esc(SIT.find(x => x.id === id).rot) + "</button>").join("") + "</div>";
-  $("#resp").innerHTML = h;
-  document.querySelectorAll(".sit").forEach(b => b.setAttribute("aria-current", String(b.dataset.sit === s.id)));
-}
-function abrir(id, rolar) {
-  const s = SIT.find(x => x.id === id); if (!s) return false;
-  atual = s; passo = 0; desenhar();
-  try { if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id); } catch (e) {}
-  if (rolar) $("#resp").scrollIntoView({ behavior: "smooth", block: "start" });
-  return true;
-}
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-sit],[data-ir],[data-passo],[data-mov],[data-copia]"); if (!b) return;
-  if (b.dataset.sit) abrir(b.dataset.sit, innerWidth < 900);
-  else if (b.dataset.ir) abrir(b.dataset.ir, true);
-  else if (b.dataset.passo) { passo = +b.dataset.passo; desenhar(); }
-  else if (b.dataset.mov) { passo = Math.max(0, Math.min(atual.passos.length - 1, passo + +b.dataset.mov)); desenhar(); }
-  else if (b.dataset.copia !== undefined) copiar(b);
-});
-window.addEventListener("hashchange", () => abrir(location.hash.slice(1), true));
-if (!abrir(location.hash.slice(1), false)) desenhar();
-
-/* escolhedor de perfis */
 const P = {
   consultar: { n: "Consultar Imóveis", s: "Sistema Unificado", m: "Incorporação", q: "Administrador de Acessos do seu órgão", f: "Consultar os imóveis no módulo Cadastro." },
   cadastrador: { n: "Cadastrador de Imóveis", s: "Sistema Unificado", m: "Incorporação", q: "Administrador de Acessos do seu órgão", f: "Cadastrar, consultar e editar imóveis, exceto os originalmente da União." },
@@ -396,28 +260,6 @@ const NEED = [
   { id: "apr-ava", t: "Aprovar as avaliações da equipe", d: "para quem chefia a avaliação", p: ["chefia"], v: "aprovar as avaliações" },
   { id: "util", t: "Cuidar da utilização do imóvel", d: "quem usa e sob qual regime", p: ["utilizacao"], v: "gerir a utilização" }
 ];
-$("#need").innerHTML = NEED.map(n => '<label><input type="checkbox" value="' + n.id + '"><span>' + esc(n.t) + "<small>" + esc(n.d) + "</small></span></label>").join("");
-let just = "";
-function perfis() {
-  const sel = NEED.filter(n => $('#need input[value="' + n.id + '"]').checked);
-  if (!sel.length) { $("#saida").innerHTML = '<h3>Peça estes perfis</h3><p class="vazio">Marque ao lado o que você precisa fazer. A lista aparece aqui.</p>'; return; }
-  const ks = [...new Set(sel.flatMap(n => n.p))];
-  let h = '<h3>Peça estes ' + ks.length + " perfi" + (ks.length > 1 ? "s" : "l") + '</h3><table class="stack"><thead><tr><th>Perfil</th><th>No formulário</th><th>Quem aprova</th></tr></thead><tbody>' +
-    ks.map(k => { const p = P[k]; return "<tr><td><b>" + esc(p.n) + "</b><small>" + esc(p.f) + "</small></td><td>Sistema: " + esc(p.s) + "<br>Módulo: " + esc(p.m) + "</td><td>" + esc(p.q) + "</td></tr>"; }).join("") + "</tbody></table>";
-  if (sel.some(n => n.id === "util") && !sel.some(n => n.id === "ver-cad")) h += '<div class="nota">Quem cuida da utilização costuma precisar ver o resto do imóvel. Avalie marcar também "Ver os dados do imóvel" e "Ver o valor do imóvel".</div>';
-  const vs = sel.map(n => n.v), frase = vs.length > 1 ? vs.slice(0, -1).join(", ") + " e " + vs[vs.length - 1] : vs[0];
-  just = "Sou servidor(a) do órgão ocupante do imóvel e preciso " + frase + " no SPUnet, como parte das minhas atribuições na área responsável pelo patrimônio do órgão.";
-  h += '<div class="just"><b>Sugestão de justificativa</b><p>' + esc(just) + '</p><button type="button" class="bt alt" data-copia>Copiar justificativa</button><span class="ok-msg" id="copiado" hidden>Copiado</span></div>';
-  $("#saida").innerHTML = h;
-}
-async function copiar(b) {
-  try { await navigator.clipboard.writeText(just); $("#copiado").hidden = false; setTimeout(() => { const c = $("#copiado"); if (c) c.hidden = true; }, 2000); }
-  catch (e) { b.textContent = "Selecione o texto e copie"; }
-}
-$("#need").addEventListener("change", perfis);
-perfis();
-
-/* perguntas frequentes */
 const FAQ = [
   ["Quem pode usar o SPUnet?", "Servidores da SPU e de órgãos públicos federais, autarquias e fundações, para registrar imóveis, atualizar cadastros, lançar avaliações e consultar os imóveis sob sua responsabilidade, dentro das suas competências."],
   ["O que é o sistema Acessos?", "É onde se pedem e se aprovam as autorizações do SPUnet. Para usar qualquer funcionalidade do SPUnet, você precisa antes de um perfil aprovado no Acessos."],
@@ -446,14 +288,152 @@ const FAQ = [
   ["Qual navegador usar?", "Qualquer um serve para pedir acesso. Para desenhar o terreno ou a construção no mapa do módulo Cadastro, a SPU orienta usar o Mozilla Firefox."],
   ["O que substituiu o SISREI?", "O serviço \"Solicitar imóvel para uso da Administração e Entidades sem Fins Lucrativos\", no Portal de Serviços da SPU (sistema.patrimoniodetodos.gov.br)."]
 ];
-const tira = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-$("#faq").innerHTML = FAQ.map(([q, a], i) => '<details data-i="' + i + '"><summary>' + esc(q) + "</summary><p>" + esc(a) + "</p></details>").join("");
-function filtrar() {
-  const termos = tira($("#q").value).split(/\s+/).filter(Boolean); let n = 0;
-  document.querySelectorAll("#faq details").forEach(d => { const [q, a] = FAQ[+d.dataset.i]; const ok = termos.every(t => tira(q + " " + a).includes(t)); d.hidden = !ok; if (ok) n++; if (termos.length && ok) d.open = true; });
-  $("#conta").textContent = termos.length ? n + (n === 1 ? " resposta" : " respostas") : "";
+L.como = ["https://www.gov.br/gestao/pt-br/assuntos/patrimonio-da-uniao/transformacao-digital/como-acessar", "Como acessar (gov.br)"];
+
+/* telas desenhadas: [endereço, conteúdo] */
+const grade = (alvo, entrar) => '<div class="gr">' + ["Cadastro", "Avaliação", "Destinação", "Contratos", "Serviços", "Acessos"].map(n => "<span" + (n === alvo ? ' class="alvo"' : "") + ">" + n + "</span>").join("") + "</div>" + (entrar ? '<span class="bf v' + (entrar === 2 ? " alvo" : "") + '">Entrar com gov.br</span>' : "");
+const cp = (a, b, c) => '<div class="cp ' + (c || "") + '"><span>' + a + "</span>" + (b ? "<em>" + b + "</em>" : "") + "</div>";
+const menu = alvo => cp("☰ Menu Principal") + cp("Acessos ›", "", "rec") + cp("Solicitar Acesso", "", "rec2" + (alvo === 1 ? " alvo" : "")) + cp("Consultar Solicitação", "", "rec2" + (alvo === 2 ? " alvo" : ""));
+const meus = alvo => '<div class="lf fim"><span class="ab">Home</span><span class="ab">Usuário</span><span class="ab' + (alvo === 1 ? " alvo" : "") + '">Meus Acessos</span><span class="ab">Sair</span></div><h4>Meus Acessos</h4>' + cp("Perfis associados", "o que já está liberado") + cp("Acessos pendentes", "Ver lista", alvo === 2 ? "alvo" : "") + cp("Acessos recusados") + cp("Histórico de acessos");
+const T = {
+  niveis: ["gov.br", '<h4>Nível da conta gov.br</h4><div class="niv"><div style="color:var(--ok)">Ouro<small>entra</small></div><div style="color:var(--ok)">Prata<small>entra</small></div><div style="color:var(--mut)"><s>Bronze</s><small>não entra</small></div></div>' + cp("CPF", "•••.•••.•••-••") + cp("Senha do gov.br", "••••••••")],
+  fluxo: ["quem aprova o seu pedido", '<div class="flx"><div>Você<small>pede o perfil</small></div><span>→</span><div class="alvo">Administrador<small>do seu órgão aprova</small></div><span>→</span><div>SPUnet<small>o módulo abre</small></div></div>' + cp("Exceção: perfis de Avaliação", "a SPU aprova direto")],
+  acessos: ["spunet.sistema.gov.br", grade("Acessos", 1)],
+  comecar: ["Acessos", '<div class="lf"><span class="ab on alvo">POR ONDE COMEÇAR</span></div><h4>Primeira vez aqui?</h4><span class="bf alvo">Solicitar Cadastro e Primeiro Acesso</span>'],
+  form: ["Acessos · Solicitar cadastro", cp("CPF", "•••.•••.•••-••") + cp("Nome completo", "Maria Exemplo") + cp("E-mail", "maria@exemplo.gov.br") + cp("☐ Não sou um robô") + '<span class="bf alvo">Enviar</span>'],
+  email: ["sua caixa de e-mail", '<h4>Sistema Acessos</h4><p>Para finalizar o seu cadastro, siga o link abaixo.</p><span class="bf alvo">Clique aqui para continuar</span>' + cp("Não chegou?", "procure na caixa de spam")],
+  pedido: ["Acessos · Selecione abaixo os acessos desejados", cp("Sistema", "Sistema Unificado") + cp("Módulo", "Incorporação") + cp("Unidade", "Ministério Exemplo") + cp("Perfil", "Consultar Imóveis") + cp("Justificativa", "para que você precisa") + '<div class="lf"><span class="bf v alvo">Associar</span><span class="bf">Enviar Solicitação(ões)</span></div>'],
+  meus1: ["Acessos · Meus Acessos", meus(1)], meus2: ["Acessos · Meus Acessos", meus(2)],
+  modulo: ["spunet.sistema.gov.br", grade("Cadastro", 1)],
+  menu1: ["Acessos · Menu Principal", menu(1)], menu2: ["Acessos · Menu Principal", menu(2)],
+  transp: ["Transparência Ativa da SPU", "<h4>Imóveis da União</h4>" + cp("UG", "a do seu órgão", "alvo") + cp("UF", "todas") + cp("Imóvel 1", "Recife / PE") + cp("Imóvel 2", "Olinda / PE")],
+  admin: ["centralgov.gestao.gov.br/formulario/PU011", "<h4>Cadastro de Administrador de acesso no Órgão/Entidade - SPU</h4>" + '<div class="lf"><span class="ab on">1 Orientações</span><span class="ab">2 Dados da solicitação</span><span class="ab">3 Revisão e envio</span></div><span class="bf alvo">Iniciar solicitação</span>'],
+  aprovar: ["Acessos · Consultar Solicitação", cp("CPF ou nome do usuário", "Maria Exemplo") + cp("Data inicial e final", "01/12 a 09/12") + '<div class="cp"><span>Maria Exemplo · Consultar Imóveis</span><span class="lf"><span class="ab">Detalhar</span><span class="ab alvo">Tratar</span></span></div>'],
+  decidir: ["Acessos · Tratar solicitação", cp("Decisão", "De acordo ou Recusar", "alvo") + cp("Justificativa", "motivo da decisão") + '<span class="bf alvo">Responder</span>'],
+  central: ["centralgov.gestao.gov.br", cp("Patrimônio da União ›") + cp("Plataforma Integrada de Gestão do Patrimônio da União - SPUnet ›", "", "rec") + cp("Acessos e erros", "", "rec2 alvo")]
+};
+
+/* trilha: cada passo tem cartões de ação [título, texto], telas [chave, legenda] */
+const G = [
+  { n: "01", t: "Prepare-se", s: "Conta gov.br e administrador do órgão", c: "var(--e1)", p: [
+    { id: "conta-govbr", t: "Tenha a conta gov.br prata ou ouro", o: "O SPUnet não tem senha própria: você entra com o CPF e a senha do gov.br.",
+      a: [["Confira o nível", "Precisa ser <b>prata</b> ou <b>ouro</b>. Conta bronze não entra."], ["Não tem conta?", "Crie em gov.br, com o seu CPF."], ["Senha ou nível?", "Resolva na página de dúvidas do próprio gov.br."]],
+      v: [["niveis"]], l: ["criar", "duvgov"] },
+    { id: "administrador-do-orgao", t: "Confira se o órgão tem administrador", o: "O Administrador de Acessos é o colega que aprova os pedidos da equipe.",
+      a: [["Pergunte no seu órgão", "À chefia ou à área de patrimônio."], ["Tem administrador?", "Siga para a etapa 2."], ["Não tem?", "Alguém em <b>função de chefia</b> precisa se cadastrar. Veja a trilha do administrador."]],
+      v: [["fluxo"]], nt: "Sem administrador, nenhum pedido do órgão anda.", ir: ["sem-administrador", "Cadastrar o administrador"] } ] },
+  { n: "02", t: "Peça o acesso", s: "Ative o usuário, escolha o perfil e envie", c: "var(--e2)", p: [
+    { id: "abrir-acessos", t: "Abra o SPUnet e clique em Acessos", a: [["Abra o endereço", "<b>spunet.sistema.gov.br</b>"], ["Clique em Acessos", "É nesse cartão que ficam os pedidos."]], v: [["acessos"]], l: ["spunet"] },
+    { id: "solicitar-cadastro", t: "Solicite o primeiro acesso", a: [["Clique em Solicitar Cadastro e Primeiro Acesso", "na aba <b>Por onde começar</b>."], ["Preencha e envie", "Complete todos os campos, marque <b>Não sou um robô</b> e clique em <b>Enviar</b>."]], v: [["comecar"], ["form"]], l: ["vAtiv"] },
+    { id: "confirmar-email", t: "Confirme pelo e-mail", a: [["Abra o e-mail", "que você informou no cadastro."], ["Clique no link", "<b>Clique aqui para continuar</b>."], ["Complete os dados", "na tela <b>Finalização do Cadastro</b>."]], v: [["email"]] },
+    { id: "qual-perfil", t: "Escolha o perfil certo", o: "Não existe perfil com acesso a todos os módulos: cada módulo pede um perfil específico. Marque o que você precisa fazer.", perfis: 1 },
+    { id: "enviar-pedido", t: "Preencha o pedido e envie", a: [["Preencha os campos", "Em <b>Unidade</b>, o nome do órgão, não o do setor."], ["Clique em Associar", "Repita para cada perfil que precisar."], ["Clique em Enviar Solicitação(ões)", "O pedido vai ao administrador do seu órgão."]], v: [["pedido"]],
+      nt: "No formulário os nomes mudam: o SPUnet é <b>Sistema Unificado</b>, o Cadastro é <b>Incorporação</b> e a utilização do imóvel fica em <b>Gestão de Contratos de Cessão</b>.", l: ["vPerf"] } ] },
+  { n: "03", t: "Aguarde a aprovação", s: "Acompanhe e saiba com quem falar", c: "var(--e3)", p: [
+    { id: "acompanhar", t: "Acompanhe em Meus Acessos", a: [["Abra Meus Acessos", "o ícone de chave, no alto, à direita."], ["Veja a situação", "Associado é aprovado; pendente espera decisão; recusado precisa de novo pedido."]], v: [["meus1"]], l: ["spunet"] },
+    { id: "pedido-parado", t: "Pedido parado? Fale com quem aprova", o: "Não há prazo fixado para a aprovação.", a: [["Clique em Ver lista", "em <b>Acessos pendentes</b>. Aparece o e-mail de quem recebeu o pedido."], ["Fale com essa pessoa", "É o administrador do seu órgão."], ["É perfil de Avaliação?", "Quem aprova é a SPU. Abra chamado na CentralGov."]], v: [["meus2"]],
+      nt: "O <b>Consulta Pessoa</b> só é aprovado se o órgão tiver administrador também no Barramento.", l: ["central"], ir: ["sem-administrador", "Não há administrador no órgão"] } ] },
+  { n: "04", t: "Use o SPUnet", s: "Abra o módulo e peça o que faltar", c: "var(--e4)", p: [
+    { id: "usar", t: "Entre e abra o módulo", a: [["Entre com gov.br", "em <b>spunet.sistema.gov.br</b>."], ["Abra o módulo", "para o qual o seu perfil foi aprovado."]], v: [["modulo"]], l: ["spunet", "capac"] },
+    { id: "novo-perfil", t: "Precisa de outro perfil?", o: "Não é preciso refazer o cadastro.", a: [["Vá em Solicitar Acesso", "<b>Menu Principal › Acessos</b>."], ["Faça o pedido", "Preencha, clique em <b>Associar</b> e em <b>Enviar Solicitação(ões)</b>."]], v: [["menu1"], ["pedido"]], l: ["vPerf"] },
+    { id: "lista-imoveis", t: "Precisa da lista de imóveis?", o: "O SPUnet não gera listas nem relatórios.", a: [["Abra a Transparência Ativa", "a página pública da SPU."], ["Filtre pela sua UG", "e gere a relação dos imóveis do órgão."]], v: [["transp"]], l: ["transp"] } ] },
+  { n: "A", t: "Para o administrador do órgão", extra: 1, p: [
+    { id: "sem-administrador", t: "Peça o cadastro de administrador", o: "Quem pede é o próprio servidor que vai ser administrador, em função de chefia.", a: [["Ative o seu usuário", "Faça antes a etapa 2 deste guia."], ["Abra o formulário", "na CentralGov e entre com gov.br."], ["Leia e inicie", "Clique em <b>Iniciar solicitação</b>."]], v: [["admin"]], l: ["pu011"] },
+    { id: "dados-do-administrador", t: "Informe as UGs e os módulos", a: [["UGs executoras", "Digite ou anexe a lista daquelas em que vai atuar."], ["Módulos", "Aqueles em que vai autorizar acessos."], ["Envie e acompanhe", "em <b>Minhas solicitações</b>, na CentralGov."]],
+      nt: "Não é preciso administrador para a Avaliação: a SPU aprova direto. Já o <b>Consulta Pessoa</b> só é aprovado se o órgão tiver administrador também no Barramento.", l: ["pu011"] },
+    { id: "aprovar", t: "Encontre os pedidos da equipe", a: [["Vá em Consultar Solicitação", "<b>Menu Principal › Acessos</b>."], ["Filtre e consulte", "por CPF ou nome e por data. Depois, clique em <b>Tratar</b>, o ícone de lápis."]], v: [["menu2"], ["aprovar"]], l: ["spunet"] },
+    { id: "decidir", t: "Aprove ou recuse", a: [["Escolha a decisão", "<b>De acordo</b> ou <b>Recusar</b>."], ["Justifique e responda", "Clique em <b>Responder</b>."], ["Confira a lista", "Os pedidos são tratados um a um."]], v: [["decidir"]],
+      nt: "Em Gestão de Contratos de Cessão, o administrador de um órgão só aprova <b>Gestão da Utilização - UG Externa</b>.", l: ["vAprov"] } ] },
+  { n: "?", t: "Deu problema?", extra: 1, p: [
+    { id: "nao-vejo-nada", t: "Entrei e não aparece nada", o: "Entrar não é ter acesso: cada módulo só abre com um perfil aprovado.", a: [["Abra Meus Acessos", "o ícone de chave, no alto, à direita."], ["Está pendente?", "Falta a aprovação do administrador."], ["Não há pedido?", "Escolha o perfil e envie o pedido."]], v: [["meus1"]], ir: ["pedido-parado", "Meu pedido está pendente"], ir2: ["qual-perfil", "Escolher o perfil"] },
+    { id: "erro", t: "Deu erro ou o e-mail não chegou", a: [["Olhe o spam", "se o e-mail de ativação não chegou."], ["Use janela anônima", "se deu erro numa tela."], ["Abra chamado", "na CentralGov, em <b>Acessos e erros</b>, com a captura da tela."]], v: [["central"]],
+      nt: "No chamado, informe CPF, nome, e-mail, telefone, cargo, matrícula, departamento, órgão, número e nome da UG executora e os módulos que vai usar.", l: ["central"] },
+    { id: "desativado", t: "Fui desativado ou mudei de função", a: [["Desativado?", "Peça a reativação na <b>CentralGov</b>."], ["Função nova?", "Peça os perfis que ela exige. Os antigos podem ser revogados."]], v: [["central"]], l: ["central"], ir: ["novo-perfil", "Pedir outro perfil"] } ] }
+];
+const TODOS = G.flatMap(g => g.p.map((p, i) => Object.assign(p, { g, num: (g.extra ? g.n : +g.n) + (g.n === "?" ? "" : ".") + (i + 1), i })));
+const PRINC = TODOS.filter(p => !p.g.extra);
+const APELIDO = { "primeiro-acesso": "conta-govbr", perfis: "qual-perfil", perguntas: "duvidas", balcao: "inicio" };
+let vistos = new Set((guarda.le("guia-spunet-vistos") || "").split(",").filter(Boolean));
+
+const seta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v9M8 12.5l4 4 4-4"/></svg>';
+const lnk = k => '<a class="bt ext" href="' + L[k][0] + '" target="_blank" rel="noopener noreferrer">' + esc(L[k][1]) + "</a>";
+const monitor = (k, i, n) => '<figure class="mon">' + (n > 1 ? "<figcaption><b>" + (i + 1) + "</b></figcaption>" : "") + '<div class="vidro"><div class="url"><i></i><i></i><i></i><span>' + esc(T[k][0]) + '</span></div><div class="tl">' + T[k][1] + '</div></div><div class="pe-mon"></div><div class="base-mon"></div></figure>';
+
+function inicio() {
+  const eps = G.filter(g => !g.extra);
+  $("#app").innerHTML = '<section class="ini in"><h1>Entrar e usar o SPUnet</h1><p class="lead">Da conta gov.br ao módulo aberto, em quatro etapas.</p><ol class="etps">' +
+    eps.map((g, i) => '<li class="etp" style="--c:' + g.c + ";--i:" + i + '"><button type="button" data-ir="' + g.p[0].id + '"><span class="bola">' + (i + 1) + "</span><b>" + esc(g.t) + "</b><small>" + esc(g.s) + "</small><em>" + g.p.length + ' passos</em></button><div class="lista-h">' + g.p.map(p => '<button type="button" data-ir="' + p.id + '"><span class="mono">' + p.num + "</span>" + esc(p.t) + "</button>").join("") + "</div></li>").join("") +
+    '</ol><button type="button" class="cta" data-ir="conta-govbr">Começar pelo passo 1.1 →</button><div class="atalhos"><h2>Já começou? Vá direto ao seu caso</h2><div class="chips">' +
+    [["nao-vejo-nada", "Entrei e não aparece nada"], ["pedido-parado", "Meu pedido está parado"], ["qual-perfil", "Não sei que perfil pedir"], ["novo-perfil", "Preciso de outro perfil"], ["sem-administrador", "Meu órgão não tem administrador"], ["aprovar", "Preciso aprovar pedidos"], ["erro", "Deu erro no cadastro"], ["desativado", "Fui desativado"], ["lista-imoveis", "Quero a lista de imóveis"]].map(c => '<button type="button" class="chip" data-ir="' + c[0] + '">' + c[1] + "</button>").join("") +
+    '</div></div><div class="uteis"><b>Links úteis</b>' + [["spunet", "SPUnet"], ["central", "CentralGov"], ["transp", "Transparência Ativa"], ["capac", "Capacitação SPUnet"], ["como", "Como acessar (gov.br)"]].map(x => '<a class="ext" href="' + L[x[0]][0] + '" target="_blank" rel="noopener noreferrer">' + x[1] + " </a>").join("") + "</div></section>";
 }
-$("#q").addEventListener("input", filtrar);
+function indice(at) {
+  const n = PRINC.filter(p => vistos.has(p.id)).length, pc = Math.round(n / PRINC.length * 100);
+  return G.map(g => g.extra && g !== at.g ? '<div class="grp fech"><button type="button" class="grp-b" data-ir="' + g.p[0].id + '"><span class="mono">' + g.n + "</span>" + esc(g.t) + "<i>›</i></button></div>" : '<div class="grp' + (g === at.g || g.p.some(p => vistos.has(p.id)) ? " em" : "") + '"><div class="grp-t"><span class="mono">' + g.n + "</span>" + esc(g.t) + "</div><ol>" +
+    g.p.map(p => '<li><button type="button" class="psb' + (vistos.has(p.id) ? " visto" : "") + '"' + (p === at ? ' aria-current="step"' : "") + ' data-ir="' + p.id + '"><span class="mono">' + p.num + "</span>" + esc(p.t) + "</button></li>").join("") + "</ol></div>").join("") +
+    '<div class="prog"><b>Progresso</b> ' + n + " de " + PRINC.length + '<i><u style="width:' + pc + '%"></u></i><b>' + pc + "%</b></div>";
+}
+function passo(p) {
+  vistos.add(p.id); guarda.poe("guia-spunet-vistos", [...vistos].join(","));
+  const fila = p.g.extra ? p.g.p : PRINC, k = fila.indexOf(p), ant = fila[k - 1], prox = fila[k + 1];
+  let h = '<p class="ps-et">' + (p.g.extra ? esc(p.g.t) : "Etapa " + +p.g.n + " de 4 · " + esc(p.g.t)) + '</p><h1 tabindex="-1">' + esc(p.t) + "</h1>" + (p.o ? '<p class="obj">' + esc(p.o) + "</p>" : "");
+  if (p.a) h += '<ol class="acs" style="--n:' + p.a.length + '">' + p.a.map((a, i) => '<li class="ac"><span>' + (i + 1) + "</span><div><h3>" + esc(a[0]) + "</h3><p>" + a[1] + "</p></div></li>").join("") + "</ol>";
+  if (p.v) h += '<div class="vis">' + (p.v.length > 1 ? "Visualize as telas abaixo" : "Visualize a tela abaixo") + seta + '</div><div class="mons' + (p.v.length > 1 ? " duplo" : "") + '">' + p.v.map((v, i) => monitor(v[0], i, p.v.length)).join("") + "</div>";
+  if (p.perfis) h += '<div class="need" id="need" role="group" aria-label="O que você precisa fazer">' + NEED.map(n => '<label><input type="checkbox" value="' + n.id + '"' + (marcados.has(n.id) ? " checked" : "") + "><span>" + esc(n.t) + "<small>" + esc(n.d) + "</small></span></label>").join("") + '</div><div id="saida" aria-live="polite"></div>';
+  if (p.nt) h += '<div class="nt"><i>!</i><p>' + p.nt + "</p></div>";
+  if (p.l || p.ir) h += '<div class="lks">' + [p.ir, p.ir2].filter(Boolean).map(x => '<button type="button" class="bt" data-ir="' + x[0] + '">' + esc(x[1]) + "</button>").join("") + (p.l || []).map(lnk).join("") + "</div>";
+  h += '<div class="np">' + (ant ? '<button type="button" class="bt" style="justify-self:start" data-ir="' + ant.id + '">← ' + ant.num + " Anterior</button>" : '<button type="button" class="bt" style="justify-self:start" data-ir="inicio">← Início</button>') +
+    '<span class="pts" aria-hidden="true">' + p.g.p.map(x => "<i" + (x === p ? ' class="on"' : "") + "></i>").join("") + "</span>" + (prox ? '<button type="button" class="bt prox" data-ir="' + prox.id + '">' + prox.num + " Próximo →</button>" : '<button type="button" class="bt prox" data-ir="inicio">Concluir</button>') + "</div>";
+  $("#app").innerHTML = '<div class="in"><nav class="mig" aria-label="Você está em"><button type="button" data-ir="inicio">Início</button>›<button type="button" data-ir="' + p.g.p[0].id + '">' + esc(p.g.t) + "</button>›<span>" + p.num + " " + esc(p.t) + '</span></nav><div class="duas"><button type="button" class="idx-bt" id="idx-bt" aria-expanded="false" aria-controls="idx"><span>Passo ' + p.num + ' · ver todos os passos</span><span>▾</span></button><nav class="cartao idx" id="idx" data-aberto="nao" aria-label="Passos do guia">' + indice(p) + '</nav><article class="cartao ps surge">' + h + "</article></div></div>";
+  if (p.perfis) saida();
+}
+
+/* escolhedor de perfis */
+let just = ""; const marcados = new Set();
+function saida() {
+  const sel = NEED.filter(n => marcados.has(n.id));
+  if (!sel.length) { $("#saida").innerHTML = '<p class="vz">A lista de perfis aparece aqui.</p>'; return; }
+  const ks = [...new Set(sel.flatMap(n => n.p))], vs = sel.map(n => n.v);
+  just = "Sou servidor(a) do órgão ocupante do imóvel e preciso " + (vs.length > 1 ? vs.slice(0, -1).join(", ") + " e " + vs[vs.length - 1] : vs[0]) + " no SPUnet, como parte das minhas atribuições na área responsável pelo patrimônio do órgão.";
+  $("#saida").innerHTML = '<table class="stack"><thead><tr><th>Peça o perfil</th><th>No formulário, escolha</th><th>Quem aprova</th></tr></thead><tbody>' +
+    ks.map(k => '<tr><td data-l="Peça o perfil"><b>' + esc(P[k].n) + "</b><small>" + esc(P[k].f) + '</small></td><td data-l="No formulário, escolha">Sistema: <b>' + esc(P[k].s) + "</b><br>Módulo: <b>" + esc(P[k].m) + '</b></td><td data-l="Quem aprova">' + esc(P[k].q) + "</td></tr>").join("") + "</tbody></table>" + (marcados.has("util") && !marcados.has("ver-cad") ? '<div class="nt"><i>!</i><p>Quem cuida da utilização costuma precisar ver o resto do imóvel. Avalie marcar também "Ver os dados do imóvel" e "Ver o valor do imóvel".</p></div>' : "") +
+    '<div class="just"><b>Sugestão de justificativa</b><p id="just">' + esc(just) + '</p><button type="button" class="bt" id="copia">Copiar justificativa</button></div>';
+}
+
+function duvidas() {
+  $("#app").innerHTML = '<div class="in"><nav class="mig" aria-label="Você está em"><button type="button" data-ir="inicio">Início</button>›<span>Dúvidas</span></nav><section class="cartao duv surge"><h1 tabindex="-1" style="font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em">Dúvidas</h1><input id="q" type="search" placeholder="Procure: senha, unidade, prazo, cadastro…" aria-label="Procurar nas dúvidas"><p class="conta" id="conta" role="status">' + FAQ.length + " perguntas</p>" +
+    FAQ.map((f, i) => '<details data-i="' + i + '"><summary>' + esc(f[0]) + "</summary><p>" + esc(f[1]) + "</p></details>").join("") + "</section></div>";
+}
+const tira = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+/* navegação pelo endereço: cada passo tem o seu, e o botão voltar do navegador funciona */
+function mostrar(foco) {
+  let id = location.hash.slice(1); id = APELIDO[id] || id;
+  const p = TODOS.find(x => x.id === id);
+  if (p) passo(p); else if (id === "duvidas") duvidas(); else inicio();
+  document.querySelectorAll(".topo nav [data-ir]").forEach(b => b.dataset.ir === (p ? "" : id === "duvidas" ? "duvidas" : "inicio") ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if (foco) { scrollTo(0, 0); $("#app h1")?.focus({ preventScroll: true }); }
+}
+function ir(id) { if (location.hash === "#" + id) mostrar(true); else location.hash = id; }
+addEventListener("hashchange", () => mostrar(true));
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.ir) ir(b.dataset.ir);
+  else if (b.id === "idx-bt") { const x = $("#idx"), abre = x.dataset.aberto === "nao"; x.dataset.aberto = abre ? "sim" : "nao"; b.setAttribute("aria-expanded", String(abre)); }
+  else if (b.id === "copia") { try { await navigator.clipboard.writeText(just); b.textContent = "Copiado"; } catch (err) { getSelection().selectAllChildren($("#just")); b.textContent = "Texto selecionado: copie com Ctrl+C"; } }
+});
+document.addEventListener("change", e => { if (e.target.closest("#need")) { e.target.checked ? marcados.add(e.target.value) : marcados.delete(e.target.value); saida(); } });
+document.addEventListener("input", e => {
+  if (e.target.id !== "q") return;
+  const ts = tira(e.target.value).split(/\s+/).filter(Boolean); let n = 0;
+  document.querySelectorAll(".duv details").forEach(d => { const f = FAQ[+d.dataset.i], ok = ts.every(t => tira(f[0] + " " + f[1]).includes(t)); d.hidden = !ok; d.open = !!ts.length && ok; if (ok) n++; });
+  $("#conta").textContent = n ? n + (n > 1 ? " perguntas" : " pergunta") : "Nada encontrado. Tente outra palavra ou abra um chamado na CentralGov.";
+});
+document.addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.key === "ArrowRight") $(".np .prox")?.click(); else if (e.key === "ArrowLeft") $(".np .bt")?.click();
+});
+mostrar(false);
 }
 </script>
 </body>

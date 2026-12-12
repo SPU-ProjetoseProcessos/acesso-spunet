@@ -1,8 +1,10 @@
 # Acesso ao SPUnet — guia para órgãos ocupantes de imóveis da União
 
 Guia interativo para servidores de órgãos e entidades que ocupam imóveis da União e precisam
-entrar no SPUnet: a pessoa escolhe a situação dela e recebe o passo a passo, descobre quais
-perfis pedir e consulta as perguntas frequentes.
+entrar no SPUnet. São quatro etapas com passos numerados, uma trilha para o administrador do
+órgão, outra para problemas comuns, um escolhedor de perfis e dúvidas com busca.
+
+Segue o desenho e a usabilidade da família SPUGuias, do Guia Eletrônico do Usuário CentralGov.
 
 Página publicada: https://spu-projetoseprocessos.github.io/acesso-spunet/
 
